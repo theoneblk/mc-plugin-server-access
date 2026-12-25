@@ -1,0 +1,32 @@
+name: ServerAccess
+version: "${version}"
+main: dev.example.ServerAccess
+api-version: "${apiVersion}"
+softdepend: [Vault]
+libraries:
+  - com.h2database:h2:2.6.260
+  - org.mongodb:mongodb-driver-sync:5.13.0
+  - org.mariadb.jdbc:mariadb-java-client:3.5.3
+  - org.postgresql:postgresql:42.7.7
+commands:
+  bansync:
+    description: Manage BanSync
+    usage: /bansync <sync|status|reload>
+    permission: bansync.admin
+  whitelistsync:
+    description: Manage WhitelistSync
+    usage: /whitelistsync <sync|status|reload>
+    permission: whitelistsync.admin
+permissions:
+  bansync.admin:
+    description: Allows administration of BanSync.
+    default: op
+  whitelistsync.admin:
+    description: Allows administration of WhitelistSync.
+    default: op
+  fulljoin.bypass:
+    description: Allows joining when the server has reached its player limit.
+    default: false
+  whitelist.bypass:
+    description: Allows joining a whitelisted server without being on the whitelist.
+    default: false
