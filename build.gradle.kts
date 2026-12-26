@@ -37,8 +37,21 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.codemc.io/repository/creatorfromhell/")
     mavenCentral()
+    // Packages from the Forgejo registry. Reading needs a token only while the Forgejo account is
+    // not public, so one is sent only when it is set.
     exclusiveContent {
-        forRepository { maven(forgejoPackages) }
+        forRepository {
+            maven(forgejoPackages) {
+                val token = providers.environmentVariable("PACKAGES_TOKEN").orNull
+                if (!token.isNullOrBlank()) {
+                    credentials(HttpHeaderCredentials::class) {
+                        name = "Authorization"
+                        value = "token $token"
+                    }
+                    authentication { create<HttpHeaderAuthentication>("header") }
+                }
+            }
+        }
         filter { includeGroup("dev.example") }
     }
 }
